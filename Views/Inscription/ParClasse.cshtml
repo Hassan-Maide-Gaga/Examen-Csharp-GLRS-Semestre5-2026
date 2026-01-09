@@ -1,0 +1,67 @@
+@model List<demo.Entities.Inscription>
+
+@{
+    ViewData["Title"] = "Inscriptions par Classe";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <form method="get" class="row g-3">
+                <div class="col-auto">
+                    <select name="classeCode" asp-items="@ViewBag.Classes" class="form-select">
+                        <option value="">-- Toutes les classes --</option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Filtrer</button>
+                    <a asp-action="Index" class="btn btn-secondary">Retour</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (ViewBag.ClasseSelectionnee != null)
+    {
+        <div class="alert alert-info">
+            Affichage des inscriptions pour la classe : @ViewBag.ClasseSelectionnee
+        </div>
+    }
+
+    @if (Model.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Étudiant</th>
+                    <th>Matricule</th>
+                    <th>Année Scolaire</th>
+                    <th>Montant</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var inscription in Model)
+                {
+                    <tr>
+                        <td>@inscription.Id</td>
+                        <td>@inscription.Date.ToString("dd/MM/yyyy")</td>
+                        <td>@inscription.Etudiant?.Nom @inscription.Etudiant?.Prenom</td>
+                        <td>@inscription.Etudiant?.Matricule</td>
+                        <td>@inscription.AnneeScolaire?.Libelle</td>
+                        <td>@inscription.Montant.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else if (ViewBag.ClasseSelectionnee != null)
+    {
+        <div class="alert alert-warning">
+            Aucune inscription trouvée pour cette classe.
+        </div>
+    }
+</div>

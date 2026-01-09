@@ -1,0 +1,55 @@
+@model List<demo.Entities.Inscription>
+
+@{
+    ViewData["Title"] = "Liste des Inscriptions";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <div class="mb-3">
+        <a asp-action="Creer" class="btn btn-success">Nouvelle Inscription</a>
+        <a asp-action="ParClasse" class="btn btn-info">Voir par classe</a>
+        <a asp-action="Etudiants" class="btn btn-secondary">Liste des étudiants</a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Étudiant</th>
+                    <th>Classe</th>
+                    <th>Année Scolaire</th>
+                    <th>Montant</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var inscription in Model)
+                {
+                    <tr>
+                        <td>@inscription.Id</td>
+                        <td>@inscription.Date.ToString("dd/MM/yyyy")</td>
+                        <td>@inscription.Etudiant?.Nom @inscription.Etudiant?.Prenom</td>
+                        <td>@inscription.Classe?.Libelle</td>
+                        <td>@inscription.AnneeScolaire?.Libelle</td>
+                        <td>@inscription.Montant.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            Aucune inscription trouvée.
+        </div>
+    }
+</div>

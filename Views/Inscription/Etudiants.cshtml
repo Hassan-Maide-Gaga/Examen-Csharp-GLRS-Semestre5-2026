@@ -1,0 +1,44 @@
+@model List<demo.Entities.Etudiant>
+
+@{
+    ViewData["Title"] = "Liste des Étudiants";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    
+    <div class="mb-3">
+        <a asp-action="Index" class="btn btn-secondary">Retour aux inscriptions</a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Matricule</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Nombre d'inscriptions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var etudiant in Model)
+                {
+                    <tr>
+                        <td>@etudiant.Matricule</td>
+                        <td>@etudiant.Nom</td>
+                        <td>@etudiant.Prenom</td>
+                        <td>@etudiant.Inscriptions?.Count ?? 0</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            Aucun étudiant trouvé.
+        </div>
+    }
+</div>

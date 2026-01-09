@@ -1,0 +1,64 @@
+@model GestionEtudiant.Models.InscriptionViewModel
+
+@{
+    ViewData["Title"] = "Créer une Inscription";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Creer">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                
+                <div class="form-group mb-3">
+                    <label asp-for="EtudiantMatricule" class="form-label"></label>
+                    <select asp-for="EtudiantMatricule" asp-items="@ViewBag.Etudiants" class="form-select">
+                        <option value="">-- Sélectionner un étudiant --</option>
+                    </select>
+                    <span asp-validation-for="EtudiantMatricule" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="AnneeScolaireCode" class="form-label"></label>
+                    <select asp-for="AnneeScolaireCode" asp-items="@ViewBag.AnneesScolaires" class="form-select">
+                        <option value="">-- Sélectionner une année scolaire --</option>
+                    </select>
+                    <span asp-validation-for="AnneeScolaireCode" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="ClasseCode" class="form-label"></label>
+                    <select asp-for="ClasseCode" asp-items="@ViewBag.Classes" class="form-select">
+                        <option value="">-- Sélectionner une classe --</option>
+                    </select>
+                    <span asp-validation-for="ClasseCode" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Montant" class="form-label"></label>
+                    <input asp-for="Montant" class="form-control" type="number" step="0.01" />
+                    <span asp-validation-for="Montant" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Date" class="form-label"></label>
+                    <input asp-for="Date" class="form-control" type="date" />
+                    <span asp-validation-for="Date" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Créer l'inscription</button>
+                    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
